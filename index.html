@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>AttendEase | Smart Attendance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">A</div>
+      <span>AttendEase</span>
+    </div>
+
+    <p class="menu-label">MENU</p>
+    <button class="nav active" data-page="dashboard">▦ Dashboard</button>
+    <button class="nav" data-page="subjects">▤ My Subjects</button>
+    <button class="nav" data-page="history">◷ Attendance History</button>
+
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <div class="avatar">S</div>
+        <div>
+          <strong>Student</strong>
+          <small>College Account</small>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">STUDENT WORKSPACE</p>
+        <h1 id="page-title">Dashboard</h1>
+      </div>
+      <div class="today" id="today"></div>
+    </header>
+
+    <section id="dashboard" class="page">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">YOUR ACADEMIC OVERVIEW</p>
+          <h2>Stay on track with your attendance.</h2>
+          <p>Monitor your classes and achieve your attendance goals.</p>
+        </div>
+        <div class="welcome-icon">🎓</div>
+      </div>
+
+      <div class="stats">
+        <article class="stat-card">
+          <span>Total Subjects</span>
+          <strong id="total-subjects">0</strong>
+          <small>Active subjects</small>
+        </article>
+        <article class="stat-card">
+          <span>Classes Attended</span>
+          <strong id="total-present">0</strong>
+          <small>Present sessions</small>
+        </article>
+        <article class="stat-card">
+          <span>Classes Missed</span>
+          <strong id="total-absent">0</strong>
+          <small>Absent sessions</small>
+        </article>
+        <article class="stat-card highlight">
+          <span>Overall Attendance</span>
+          <strong id="overall">0%</strong>
+          <small>Target: 75%</small>
+        </article>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Subject Overview</h2>
+          <p>Your attendance progress by subject.</p>
+        </div>
+        <button class="primary-btn" id="add-shortcut">+ Add Subject</button>
+      </div>
+
+      <div id="subject-overview" class="subject-grid"></div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Quick Attendance</h2>
+          <p>Record today's class attendance.</p>
+        </div>
+      </div>
+
+      <div class="panel quick-panel">
+        <form id="attendance-form">
+          <div class="field">
+            <label for="attendance-subject">Select Subject</label>
+            <select id="attendance-subject" required></select>
+          </div>
+          <div class="field">
+            <label for="attendance-date">Class Date</label>
+            <input type="date" id="attendance-date" required>
+          </div>
+          <div class="field">
+            <label>Attendance Status</label>
+            <div class="status-buttons">
+              <label class="status-option present">
+                <input type="radio" name="status" value="Present" checked>
+                Present
+              </label>
+              <label class="status-option absent">
+                <input type="radio" name="status" value="Absent">
+                Absent
+              </label>
+            </div>
+          </div>
+          <button class="primary-btn submit-btn" type="submit">Save Attendance</button>
+        </form>
+        <p id="form-message" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="subjects" class="page hidden">
+      <div class="section-heading">
+        <div>
+          <h2>Manage Subjects</h2>
+          <p>Add subjects to track your attendance.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <form id="subject-form" class="subject-form">
+          <div class="field">
+            <label for="subject-name">Subject Name</label>
+            <input id="subject-name" placeholder="e.g. Data Structures" required maxlength="60">
+          </div>
+          <div class="field">
+            <label for="subject-code">Subject Code</label>
+            <input id="subject-code" placeholder="e.g. CS301" maxlength="20">
+          </div>
+          <button class="primary-btn" type="submit">+ Add Subject</button>
+        </form>
+      </div>
+
+      <div id="all-subjects" class="subject-list"></div>
+    </section>
+
+    <section id="history" class="page hidden">
+      <div class="section-heading">
+        <div>
+          <h2>Attendance History</h2>
+          <p>Review your recorded attendance sessions.</p>
+        </div>
+      </div>
+      <div class="panel table-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      AttendEase © 2026 · Smart Attendance Tracker
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
